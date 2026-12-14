@@ -1,9 +1,9 @@
-package tests;
+package tests.web;
 
 import core.base.BasePage;
 import core.base.BaseTest;
-import core.pages.LoginPage;
-import core.pages.SearchResultsPage;
+import core.pages.web.LoginPage;
+import core.pages.web.SearchResultsPage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -30,7 +30,7 @@ public class SearchForGroupsTest extends BaseTest {
 
     SearchResultsPage resultsPage = new SearchResultsPage(); // и раздел групп виден
     webdriver().shouldHave(urlContaining("/groups")); // адрес страницы содержит /groups
-    boolean actual=resultsPage.isGroupSectionVisible();
+    boolean actual = resultsPage.isGroupSectionVisible();
     assertTrue (actual,"Выделенное меню группы, не отображается");
     }
 }
