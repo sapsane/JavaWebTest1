@@ -1,11 +1,11 @@
 //AnonymRecoveryTest
-package tests;
+package tests.web;
 
 import core.base.BaseTest;
-import core.pages.AnonymRecoveryPage;
-import core.pages.LoginPage;
-import core.pages.RecoveryByEmail;
-import core.pages.RecoveryByPhone;
+import core.pages.web.AnonymRecoveryPage;
+import core.pages.web.LoginPage;
+import core.pages.web.RecoveryByEmailPage;
+import core.pages.web.RecoveryByPhonePage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,8 +17,8 @@ public class AnonymRecoveryTest extends BaseTest {
 
     private static LoginPage loginPage;
     private static AnonymRecoveryPage anonymRecoveryPage;
-    private static RecoveryByPhone recoveryByPhone;
-    private static RecoveryByEmail recoveryByEmail;
+    private static RecoveryByPhonePage mobRecoveryByPhonePage;
+    private static RecoveryByEmailPage recoveryByEmailPage;
 
     @BeforeEach
     public void prepare(){
@@ -56,18 +56,18 @@ public class AnonymRecoveryTest extends BaseTest {
         anonymRecoveryPage= new AnonymRecoveryPage();
         anonymRecoveryPage.goToRecoveryByPhone();
 
-        recoveryByPhone = new RecoveryByPhone();
+        mobRecoveryByPhonePage = new RecoveryByPhonePage();
 
-        String countryCode=recoveryByPhone.selectCountryByName("Алжир");
+        String countryCode= mobRecoveryByPhonePage.selectCountryByName("Алжир");
         String expectCountrycode="+213";
         assertEquals(expectCountrycode,countryCode,"код страны не совпадает с ожидаемым");
 
         //recoveryByPhone.enterPhoneNumber("929");
 
-        recoveryByPhone.clickGetCodeByPhone();
+        mobRecoveryByPhonePage.clickGetCodeByPhone();
         String expectErrortext = "Неправильный номер телефона.";
-        recoveryByPhone.isErrorMassageTelePhoneVisible();
-        String actualErrorMessage= recoveryByPhone.getErrorMassageCodeSMS();
+        mobRecoveryByPhonePage.isErrorMassageTelePhoneVisible();
+        String actualErrorMessage= mobRecoveryByPhonePage.getErrorMassageCodeSMS();
         assertEquals(expectErrortext,actualErrorMessage,"сообщение не совпадает об ошибке номера телефона");
 
     }
@@ -86,12 +86,12 @@ public class AnonymRecoveryTest extends BaseTest {
         anonymRecoveryPage = new AnonymRecoveryPage();
         anonymRecoveryPage.goToRecoveryByEmail();
 
-        recoveryByEmail = new RecoveryByEmail();
-        recoveryByEmail.enterEmail("test");
-        recoveryByEmail.clickButtonGetCodeByEmail();
-        recoveryByEmail.isErrorMassageEmailVisible();
+        recoveryByEmailPage = new RecoveryByEmailPage();
+        recoveryByEmailPage.enterEmail("test");
+        recoveryByEmailPage.clickButtonGetCodeByEmail();
+        recoveryByEmailPage.isErrorMassageEmailVisible();
         String expectErrortext="Неправильный формат почты";
-        String actualErrorMessage=recoveryByEmail.getErrorMassageEmail();
+        String actualErrorMessage= recoveryByEmailPage.getErrorMassageEmail();
         assertEquals(expectErrortext,actualErrorMessage,"текст ошибки не совпадает");
     }
 }

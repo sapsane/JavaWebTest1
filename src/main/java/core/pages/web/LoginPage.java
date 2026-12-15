@@ -1,4 +1,4 @@
-package core.pages;
+package core.pages.web;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
@@ -141,6 +141,7 @@ public class LoginPage extends BasePage {
     public void  searchGroup1 (String query){
         searchField.shouldBe(visible).setValue(query);
     }
+
     @Step("выполняем поиск по сайту с выпадающими подсказками: {suggestion}")
     public void  searchWithSuggestion (String suggestion){
         suggestions.shouldHave(sizeGreaterThan(0));

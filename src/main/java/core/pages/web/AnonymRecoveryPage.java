@@ -1,4 +1,4 @@
-package core.pages;
+package core.pages.web;
 
 import com.codeborne.selenide.SelenideElement;
 import core.base.BasePage;
@@ -7,7 +7,6 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$x;
-import static java.nio.file.Files.exists;
 
 public class AnonymRecoveryPage extends BasePage {
     private SelenideElement recoveryByPhoneButton = $("a[data-l='t,phone']");
@@ -45,14 +44,17 @@ public class AnonymRecoveryPage extends BasePage {
     public void setCloseSupportChat(){
         closeSupportChat.shouldBe(visible).click();
     }
+
     @Step("Подтверждение закрытия чата с поддержкой")
     public void confirmCloseChatSupport(){
         confirmChatClosure.shouldBe(visible).click();
     }
+
     @Step("открытие окна чата с поддержкой")
     public boolean setOpenChatWindow(){
         return openChatWindow.shouldBe(visible).exists();
     }
+
     @Step("закрытие окна чата с поддержкой")
     public boolean setCloseChatWindow(){
         return openChatWindow.shouldNotBe(visible).exists();
